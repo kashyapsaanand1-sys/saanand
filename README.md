@@ -10,7 +10,7 @@ Fully offline by default; no telemetry; no cloud dependency.
 |---|---|
 | Crypto, auth, lockout, vault, backup/restore, recovery, integrity | **Implemented, unit-tested** (`python -m tests.test_core`) |
 | Tkinter GUI (logo gesture, setup/login, workspace, privacy screen, emergency lock) | **Implemented, smoke-tested headlessly on Linux**; not yet run on real Windows |
-| PyInstaller EXE (`scripts\build_windows.bat`) | Written; **not built here** (needs Windows) |
+| PyInstaller EXE (`scripts\\build_windows.bat`) | Written; **not built here** (needs Windows) |
 | Windows DPAPI / MachineGuid / wallpaper-setter paths | Written; **not run here** (Windows-only) |
 | Linux ISO (`linux_environment/build.sh`) | Written; **not built here**. Expect to debug live-build on first run |
 | QEMU launcher | Written; untested |
@@ -24,7 +24,7 @@ python -m windows_app.main
 Click the **S** logo 4× within 3 s → first run shows setup (2 passwords, 3 questions, recovery key).
 
 ## Build the Windows EXE
-`scripts\build_windows.bat` → `dist\SAANAND.exe` + `dist\SHA256SUMS`.
+`scripts\\build_windows.bat` → `dist\\SAANAND.exe` + `dist\\SHA256SUMS`.
 
 ## Build the ISO (Debian/Ubuntu host, root)
 ```
@@ -35,7 +35,7 @@ Tor Browser is downloaded at build time and GPG-verified against a pinned key fi
 **verify that fingerprint yourself** against torproject.org. Expected ISO size ≈ 1.5–2.5 GB.
 
 ## Persistent storage (DVD-R is read-only)
-- Windows: set `vault_path` in `%APPDATA%\SAANAND\config.json` to a folder on an external drive.
+- Windows: set `vault_path` in `%APPDATA%\\SAANAND\\config.json` to a folder on an external drive.
 - Linux live: `saanand-vault init /dev/sdXN` (LUKS2/Argon2id, double-confirmation), then `open`/`close`.
 
 ## Networking
@@ -69,13 +69,13 @@ Do not commit vault contents, recovery keys, passwords, local config files, or p
 
 ## Build the EXE locally on Windows
 
-Install Python 3.12 (64-bit) and Git. Then double-click `scripts\build_windows.bat`, or run it from PowerShell:
+Install Python 3.12 (64-bit) and Git. Then double-click `scripts\\build_windows.bat`, or run it from PowerShell:
 
 ```powershell
-.\scripts\build_windows.bat
+.\\scripts\\build_windows.bat
 ```
 
-The output is `dist\SAANAND.exe`. The first build requires internet access to install Python packages. Run the EXE on a test account and test recovery/backup before storing important files.
+The output is `dist\\SAANAND.exe`. The first build requires internet access to install Python packages. Run the EXE on a test account and test recovery/backup before storing important files.
 
 ## Important build limitations
 

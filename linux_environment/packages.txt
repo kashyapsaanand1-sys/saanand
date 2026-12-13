@@ -1,0 +1,54 @@
+# SAANAND live system package list (Debian 12 "bookworm", Xfce). One package per line.
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+linux-image-amd64
+grub-pc-bin
+grub-efi-amd64-bin
+# desktop
+xorg
+xfce4
+xfce4-terminal
+thunar
+lightdm
+network-manager-gnome
+# tools
+python3
+python3-pip
+python3-venv
+git
+nano
+vim-tiny
+htop
+rsync
+gnupg
+xz-utils
+unzip
+cryptsetup
+parted
+e2fsprogs
+dosfstools
+sudo
+less
+man-db
+# networking
+network-manager
+wpasupplicant
+wireless-tools
+rfkill
+iproute2
+iputils-ping
+net-tools
+dnsutils
+traceroute
+curl
+wget
+ca-certificates
+openssh-client
+# Tor Browser runtime libraries (browser itself is added by hook, signature-verified)
+libgtk-3-0
+libdbus-glib-1-2
+libx11-xcb1
+libxt6
+libasound2

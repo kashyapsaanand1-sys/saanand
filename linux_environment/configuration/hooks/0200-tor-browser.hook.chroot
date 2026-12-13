@@ -1,0 +1,19 @@
+#!/bin/bash
+# Installs the OFFICIAL Tor Browser bundle at build time and verifies its GPG signature.
+# Pinned signing-key fingerprint -- VERIFY against https://support.torproject.org/tbb/how-to-verify-signature/
+# before trusting a build.
+set -euo pipefail
+. /etc/saanand-build.env   # provides TOR_VERSION
+FPR="EF6E286DDA85EA2A4BA7DE684E2C6E8793298290"
+BASE="https://dist.torproject.org/torbrowser/${TOR_VERSION}"
+TAR="tor-browser-linux-x86_64-${TOR_VERSION}.tar.xz"
+cd /tmp
+curl -fsSLO "$BASE/$TAR"; curl -fsSLO "$BASE/$TAR.asc"
+export GNUPGHOME=$(mktemp -d)
+gpg --auto-key-locate nodefault,wkd --locate-keys torbrowser@torproject.org
+gpg --fingerprint --with-colons torbrowser@torproject.org | grep -q "^fpr:::::::::${FPR}:" \
+  || { echo "Tor signing key fingerprint mismatch -- aborting build"; exit 1; }
+gpg --verify "$TAR.asc" "$TAR"
+tar -xJf "$TAR" -C /opt && mv /opt/tor-browser* /opt/tor-browser 2>/dev/null || true
+chown -R 1000:1000 /opt/tor-browser
+rm -rf "$TAR" "$TAR.asc" "$GNUPGHOME" /etc/saanand-build.env

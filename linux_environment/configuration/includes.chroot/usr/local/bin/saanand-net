@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Networking is OFF at boot. Enable only when you choose to.
+set -euo pipefail
+case "${1:-status}" in
+  on)  sudo rfkill unblock all; sudo systemctl start NetworkManager; echo "Network ENABLED (use the tray icon to connect)";;
+  off) sudo systemctl stop NetworkManager; sudo rfkill block all; echo "Network DISABLED";;
+  status)
+    if systemctl is-active --quiet NetworkManager; then echo "Network manager: ON"; else echo "Network manager: OFF"; fi
+    ip -brief addr show | grep -v '^lo' || true;;
+  *) echo "usage: saanand-net on|off|status"; exit 2;;
+esac

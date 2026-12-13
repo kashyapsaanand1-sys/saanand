@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tor Browser (SAANAND)
+Comment=Official Tor Browser. Enable networking first: saanand-net on
+Exec=/opt/tor-browser/Browser/start-tor-browser --detach
+Terminal=false
+Categories=Network;WebBrowser;

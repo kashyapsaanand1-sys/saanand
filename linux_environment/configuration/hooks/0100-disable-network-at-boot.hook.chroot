@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+systemctl disable NetworkManager.service || true
+# live user may run network toggles without a password
+echo 'user ALL=(ALL) NOPASSWD: /usr/sbin/rfkill, /bin/systemctl start NetworkManager, /bin/systemctl stop NetworkManager' > /etc/sudoers.d/saanand-net
+chmod 440 /etc/sudoers.d/saanand-net

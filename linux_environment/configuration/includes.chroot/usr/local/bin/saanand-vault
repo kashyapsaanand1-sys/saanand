@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Persistent encrypted storage (LUKS2) on a WRITABLE external drive/partition. DVD-R is read-only.
+set -euo pipefail
+NAME=saanand-vault; MNT=/home/user/SAANAND-Vault
+need_root(){ [ "$(id -u)" = 0 ] || exec sudo "$0" "$@"; }
+case "${1:-}" in
+  init)
+    need_root "$@"; DEV="${2:?usage: saanand-vault init /dev/sdXN}"
+    lsblk -o NAME,SIZE,FSTYPE,LABEL,MOUNTPOINT "$DEV"
+    echo "!! ALL DATA on $DEV will be ERASED."
+    read -rp "Retype the device path to continue: " a; [ "$a" = "$DEV" ] || { echo "Aborted."; exit 1; }
+    read -rp "Type ERASE to confirm: " b; [ "$b" = "ERASE" ] || { echo "Aborted."; exit 1; }
+    cryptsetup luksFormat --type luks2 --cipher aes-xts-plain64 --key-size 512 --hash sha256 --pbkdf argon2id "$DEV"
+    cryptsetup open "$DEV" $NAME; mkfs.ext4 -L SAANAND /dev/mapper/$NAME; cryptsetup close $NAME
+    echo "Initialised. Back up the LUKS header:  cryptsetup luksHeaderBackup $DEV --header-backup-file header.img";;
+  open)
+    need_root "$@"; DEV="${2:?usage: saanand-vault open /dev/sdXN}"
+    cryptsetup open "$DEV" $NAME; mkdir -p "$MNT"; mount /dev/mapper/$NAME "$MNT"; chown user:user "$MNT"; echo "Mounted at $MNT";;
+  close)
+    need_root "$@"; umount "$MNT"; cryptsetup close $NAME; echo "Locked.";;
+  *) echo "usage: saanand-vault init|open|close <device>"; exit 2;;
+esac
